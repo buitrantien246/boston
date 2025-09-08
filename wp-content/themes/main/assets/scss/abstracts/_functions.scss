@@ -1,0 +1,3 @@
+@function p($size) {
+    @return ($size/1920 * 100vw);
+}

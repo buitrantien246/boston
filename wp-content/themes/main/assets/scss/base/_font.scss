@@ -1,0 +1,23 @@
+// -----------------------------------------------------------------------------
+// This file contains all @font-face declarations, if any.
+// -----------------------------------------------------------------------------
+
+@import '../abstracts/variables';
+
+$fonts-title: (
+    "SVN-Albra-Regular.otf": (400,
+        normal,
+    ),
+);
+
+@if $fonts-title {
+    @each $name, $key in $fonts-title {
+        @font-face {
+            font-family: "SVN-Albra";
+            src: url("#{$font-url}/#{$name}") format("opentype");
+            font-weight: nth($key, 1);
+            font-style: nth($key, 2);
+            font-display: swap;
+        }
+    }
+}

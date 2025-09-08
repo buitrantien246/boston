@@ -1,0 +1,141 @@
+[class*="h-section"] {
+    position: relative;
+
+    .header-section {
+        padding-bottom: 18px;
+        border-bottom: 1px solid currentColor;
+    }
+
+    .tag-title {
+        position: relative;
+
+        >span {
+            display: block;
+            padding: 23px 12.5% 23px 23px;
+            color: #fff;
+            line-height: 1.4;
+            position: relative;
+
+            &::before {
+                background: #000036;
+                content: "";
+                position: absolute;
+                z-index: -1;
+                top: 0;
+                left: 0;
+                width: 100%;
+                height: 100%;
+                clip-path: polygon(96.838% 15.415%, 99.704% 43.661%, 99.704% 43.661%, 99.759% 44.248%, 99.809% 44.852%, 99.853% 45.47%, 99.892% 46.1%, 99.924% 46.743%, 99.951% 47.395%, 99.973% 48.056%, 99.988% 48.724%, 99.997% 49.397%, 100% 50.075%, 100% 50.075%, 99.997% 50.753%, 99.988% 51.426%, 99.973% 52.094%, 99.951% 52.755%, 99.924% 53.408%, 99.892% 54.05%, 99.853% 54.681%, 99.809% 55.299%, 99.759% 55.902%, 99.704% 56.49%, 96.838% 84.735%, 96.838% 84.735%, 96.786% 85.225%, 96.73% 85.698%, 96.67% 86.152%, 96.607% 86.586%, 96.54% 86.999%, 96.47% 87.392%, 96.397% 87.763%, 96.32% 88.111%, 96.241% 88.435%, 96.159% 88.736%, 96.159% 88.736%, 96.074% 89.01%, 95.988% 89.257%, 95.9% 89.477%, 95.81% 89.669%, 95.719% 89.832%, 95.626% 89.968%, 95.532% 90.074%, 95.438% 90.152%, 95.343% 90.2%, 95.247% 90.219%, 2.737% 90.219%, 2.737% 90.219%, 2.034% 90.493%, 1.47% 91.236%, 1.032% 92.332%, 0.702% 93.662%, 0.466% 95.11%, 0.307% 96.557%, 0.211% 97.887%, 0.162% 98.983%, 0.144% 99.726%, 0.141% 100%, 0.141% 0.15%, 0.141% 0.15%, 0.144% 0.424%, 0.162% 1.167%, 0.211% 2.263%, 0.307% 3.593%, 0.466% 5.041%, 0.702% 6.488%, 1.032% 7.819%, 1.47% 8.914%, 2.034% 9.658%, 2.737% 9.932%, 95.247% 9.932%, 95.247% 9.932%, 95.343% 9.95%, 95.438% 9.997%, 95.532% 10.074%, 95.626% 10.181%, 95.719% 10.316%, 95.81% 10.479%, 95.9% 10.67%, 95.988% 10.89%, 96.075% 11.137%, 96.159% 11.411%, 96.159% 11.411%, 96.241% 11.712%, 96.321% 12.036%, 96.397% 12.385%, 96.47% 12.756%, 96.54% 13.149%, 96.607% 13.563%, 96.67% 13.997%, 96.73% 14.451%, 96.786% 14.924%, 96.838% 15.415%);
+            }
+        }
+
+        &.center {
+            text-align: center;
+
+            >span {
+                padding: 24px;
+
+                span,
+                b {
+                    font-weight: 600;
+                    color: #F7931E;
+                }
+            }
+        }
+
+        &.white {
+            &::before {
+                background: #CCCCCC;
+            }
+
+            span {
+                color: #000036;
+
+                &::before {
+                    background: #fff;
+                }
+            }
+        }
+
+        &::before {
+            content: '';
+            position: absolute;
+            top: 50%;
+            z-index: -1;
+            transform: translateY(-50%);
+            left: 0;
+            width: 8px;
+            height: 116%;
+            background: #010111;
+            border-radius: 100px 0 0 100px;
+        }
+    }
+}
+
+.h-section1 {
+    position: relative;
+
+    .video-background {
+        position: absolute;
+        top: 0;
+        left: 0;
+        width: 100%;
+        height: 100%;
+        z-index: -1;
+        overflow: hidden;
+
+        video,
+        iframe {
+            width: 100%;
+            height: 100%;
+            transform: scale(1.3);
+        }
+    }
+
+    .mask-content {
+        position: relative;
+        min-height: 85vh;
+        background: rgba(0, 0, 0, 0.5);
+        padding: percentage($number: 165/1920) 0 percentage($number: 280/1920);
+
+        @include mediaMaxWidth(1366px) {
+            min-height: auto;
+            padding: 160px 0;
+        }
+
+        .logo {
+            width: 80%;
+            max-width: 490px;
+            img{
+                width: 100%;
+                height: auto;
+            }
+        }
+
+        .caption {
+            margin-top: percentage($number: 70/1920);
+            position: relative;
+            padding-left: 10px;
+            border-left: 1px solid #fff;
+            display: flex;
+            flex-direction: column;
+            gap: 4px;
+            h2,h3,p{
+                font-size: 30px;
+                line-height: 1.3;
+                color: #fff;
+                margin: 0;
+                @include mediaMaxWidth(1024px) {
+                    font-size: 24px;
+                }
+                @include mediaMaxWidth(768px) {
+                    font-size: 20px;
+                }
+                @include mediaMaxWidth(640px) {
+                    font-size: 18px;
+                }
+            }
+        }
+    }
+
+}

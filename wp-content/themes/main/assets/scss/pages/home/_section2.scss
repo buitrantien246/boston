@@ -1,0 +1,63 @@
+.h-section2{
+    position: relative;
+    padding: 40px 0 80px;
+    .header-section{
+        margin-bottom: 32px;
+    }
+    .content-description{
+        p{
+            margin-bottom: 30px;
+            line-height: 20px;
+            @include mediaMaxWidth(767px){
+                margin-bottom: 1rem;
+            }
+            &:last-child{
+                margin-bottom: 0;
+            }
+        }
+        [id*="attachment_"]{
+            margin: 0 auto;
+            width: 100%;
+            max-width: 100%;
+            height: auto;
+        }
+        img{
+            display: block;
+            margin: 40px auto;
+            max-width: 100%;
+            height: auto;
+            object-fit: cover;
+        }
+    }
+    .list-data{
+        align-items: flex-start;
+        @include mediaMaxWidth(768px){
+            .text{
+                font-size: 24px;
+            }
+        }
+        @include mediaMaxWidth(640px){
+            flex-wrap: wrap;
+            justify-content: center;
+            .item-data{
+                width: calc(50% - 16px);
+                text-align: center;
+                &:last-child{
+                    width: 100%;
+                }
+                br{
+                    display: none;
+                }
+            }
+        }
+        .number{
+            font-size: 70px;
+            @include mediaMaxWidth(1024px){
+                font-size: 50px;
+            }
+            @include mediaMaxWidth(768px){
+                font-size: 40px;
+            }
+        }
+    }
+}

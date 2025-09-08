@@ -1,0 +1,23 @@
+@include keyframes(spinAround) {
+    from {
+        transform: rotate(0deg);
+    }
+
+    to {
+        transform: rotate(359deg);
+    }
+}
+
+@keyframes future {
+    0% {
+        transform: translate(-660px, -50%) rotate(-45deg)
+    }
+
+    50% {
+        transform: translateY(-50%) rotate(-45deg)
+    }
+
+    to {
+        transform: translate(660px, -50%) rotate(-45deg)
+    }
+}

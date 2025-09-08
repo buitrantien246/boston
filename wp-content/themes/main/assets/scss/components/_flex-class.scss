@@ -1,0 +1,110 @@
+.d-flex {
+    display: flex;
+}
+
+.d-inline-flex {
+    display: inline-flex;
+}
+
+.d-flex,
+.d-inline-flex {
+
+    &.flex-column {
+        flex-direction: column;
+    }
+
+    /* Align items */
+    &.align-start {
+        align-items: flex-start;
+    }
+
+    &.align-end {
+        align-items: flex-end;
+    }
+
+    &.align-center {
+        align-items: center;
+    }
+
+    &.align-baseline {
+        align-items: baseline;
+    }
+
+    /* justify-content */
+    &.justify-between {
+        justify-content: space-between;
+    }
+
+    &.justify-end {
+        justify-content: flex-end;
+    }
+
+    &.justify-start {
+        justify-content: flex-start;
+    }
+
+    &.justify-center {
+        justify-content: center;
+    }
+
+    &.flex-wrap {
+        flex-wrap: wrap;
+    }
+
+    &.gap-4 {
+        gap: 4px;
+    }
+
+    &.gap-8 {
+        gap: 8px;
+    }
+
+    &.gap-10 {
+        gap: 10px;
+    }
+
+    &.gap-12 {
+        gap: 12px;
+    }
+
+    &.gap-16 {
+        gap: 16px;
+    }
+
+    &.gap-8-16 {
+        gap: 8px 16px;
+    }
+
+    &.gap-20 {
+        gap: 20px;
+    }
+
+    &.gap-24 {
+        gap: 24px;
+    }
+
+    &.gap-30 {
+        gap: 30px;
+    }
+
+    &.gap-32 {
+        gap: 32px;
+    }
+
+    &.gap-40 {
+        gap: 40px;
+    }
+
+    &.gap-48 {
+        gap: 48px;
+    }
+
+    &.gap-56 {
+        gap: 56px;
+    }
+
+    &.gap-64 {
+        gap: 64px;
+    }
+
+}

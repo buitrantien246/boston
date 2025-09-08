@@ -1,0 +1,8 @@
+wp-config.php
+.htaccess
+*.DS_Store
+**/package-lock.json
+**/yarn.lock
+**/node_modules
+sass-cache/**
+cache/

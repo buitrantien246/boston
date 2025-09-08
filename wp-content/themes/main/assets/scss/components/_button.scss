@@ -1,0 +1,91 @@
+.tw-button-teaser {
+    font-family: 'iCiel Gotham', sans-serif;
+    font-weight: 400;
+    font-size: 14px;
+    line-height: 1;
+    background: transparent;
+    outline: 0;
+    border: none;
+    color: #fff;
+    border-radius: 100px;
+    transition: .4s ease-out;
+    position: relative;
+    overflow: hidden;
+    display: inline-flex;
+    justify-content: center;
+    align-items: center;
+    text-align: center;
+    text-decoration: none;
+    letter-spacing: 0;
+    box-sizing: border-box;
+
+    span,
+    svg {
+        position: relative;
+        z-index: 9;
+    }
+
+    &.__h-48 {
+        height: 48px;
+        padding: 16px 32px;
+        gap: 9px;
+    }
+
+    &.__h-40 {
+        height: 40px;
+        padding: 12px 24px;
+        gap: 8px;
+    }
+
+    &.primary {
+        background: var(--Cyan, #00BED6);
+
+        &::before {
+            position: absolute;
+            content: "";
+            z-index: 0;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            border-radius: inherit;
+            background: var(--Blue-Gradient, linear-gradient(263deg, #00BED6 -0.77%, #12768C 96.91%));
+            transition: .4s ease-out;
+            opacity: 0;
+            visibility: hidden;
+        }
+
+        &:hover {
+            &::before {
+                opacity: 1;
+                visibility: visible;
+            }
+        }
+    }
+
+    &.secondary {
+        background: var(--Light-Blue, #CEF2F7);
+        color: var(--Cyan, #00BED6);
+
+        &:hover {
+            color: #fff;
+            background: var(--Cyan, #00BED6);
+        }
+    }
+
+    &.thirdty {
+        border: 1px solid rgba(255, 255, 255, 0.20);
+
+        &:hover {
+            color: var(--Cyan);
+            border: 1px solid var(--Cyan, #00BED6);
+        }
+    }
+
+    &.centered{
+        position: relative;
+        left: 50%;
+        transform: translateX(-50%);
+        margin: 0 auto;
+    }
+}

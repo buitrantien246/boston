@@ -1,0 +1,11 @@
+.tab-content {
+    position: relative;
+
+    .tab-panel {
+        display: none;
+
+        &.active {
+            display: block;
+        }
+    }
+}
