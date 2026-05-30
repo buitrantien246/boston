@@ -21,8 +21,8 @@ class FormCommon
 
     public static function instance()
     {
-        if (is_null(self::$_instance)) {
-            self::$_instance = new self();
+        if (is_null(self::$_instance)) { //self::$_instance = FormCommon::$_instance
+            self::$_instance = new self(); 
         }
         return self::$_instance;
     }
@@ -57,9 +57,9 @@ class FormCommon
             "label" => __("Form", "corex"),
             "labels" => $labels,
             "description" => "",
-            "public" => true,
+            "public" => true, // quan tâm
             "publicly_queryable" => true,
-            "show_ui" => true,
+            "show_ui" => true, // quan tâm
             "show_in_rest" => false,
             "rest_base" => "",
             "rest_controller_class" => "WP_REST_Posts_Controller",
@@ -204,7 +204,7 @@ class FormCommon
             $media_loaded = true;
         }
 
-        $attachment_id = media_handle_upload($file_key, 0);
+        $attachment_id = media_handle_upload($file_key, 0); // VD: $attachment_id = 57;
         if (is_wp_error($attachment_id)) {
             wp_send_json_error(sprintf(__('Tải lên "%s" thất bại!', 'corex'), $file_key));
             exit;

@@ -7,8 +7,7 @@
   "author": "KhanhNguyen",
   "dependencies": {
     "grunt-autoprefixer": "^3.0.4",
-    "grunt-cssnano": "^3.0.0",
-    "node-sass": "^9.0.0"
+    "grunt-cssnano": "^3.0.0"
   },
   "devDependencies": {
     "@wordpress/browserslist-config": "^2.7.0",
@@ -24,7 +23,8 @@
     "grunt-text-replace": "^0.4.0",
     "grunt-wp-readme-to-markdown-with-extra": "^2.2.0",
     "load-grunt-tasks": "^5.1.0",
-    "matchdep": "^2.0.0"
+    "matchdep": "^2.0.0",
+    "sass": "^1.100.0"
   },
   "browserslist": [
     "extends @wordpress/browserslist-config"

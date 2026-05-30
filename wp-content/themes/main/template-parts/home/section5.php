@@ -1,42 +1,98 @@
 <?php
-$h_section5 = get_field('h_section5', 'option');
-$title = isset($h_section5['title']) && !empty($h_section5['title']) ? $h_section5['title'] : 'KHÓA HỌC ĐƯỢC THIẾT KẾ KHOA HỌC & CÓ TÍNH ỨNG DỤNG CAO';
-$faq_list = isset($h_section5['faq_list']) && !empty($h_section5['faq_list']) ? $h_section5['faq_list'] : [
-    [
-        'title' => 'Với kết cấu bài học',
-        'content' => 'Được chia nhỏ thành các học phần cụ thể'
-    ],
-    [
-        'title' => 'Với các ví dụ & bài học cụ thể',
-        'content' => 'Gắn liền với nhiều dữ kiện/số liệu và hiện thực tài chính thực tiễn, đời thường về tình hình kinh tế <br> được cập nhật thường xuyên'
-    ],
-    [
-        'title' => 'Ngôn ngữ bài giảng',
-        'content' => 'Dung dị theo lối popularization of knowledge (phổ cập hóa kiến thức), làm kiến thức tài chính <br> kinh tế chuyên sâu truyền tải trong khóa học trở nên đơn giản, dễ tiếp cận thẩm thấu cho cả <br> những học viên không có nền tảng kiến thức chuyên sâu về tài chính'
-    ]
-];
+$h_artist = get_field('h_artist', 'option');
+
+$sub_title = $h_artist['sub_title'] ?? '';
+$section_title = $h_artist['section_title'] ?? '';
+$description = $h_artist['description'] ?? '';
+
+$quote_text = $h_artist['quote_text'] ?? '';
+
+$experience_number = $h_artist['experience_number'] ?? '';
+$experience_label = $h_artist['experience_label'] ?? '';
+
+$project_number = $h_artist['project_number'] ?? '';
+$project_label = $h_artist['project_label'] ?? '';
+
+$image = !empty($h_artist['main_image'])
+    ? wp_get_attachment_image(
+        $h_artist['main_image']['ID'],
+        'full',
+        false,
+        ['class' => 'artist-section__image']
+    )
+    : '';
 ?>
-<section class="h-section5 typography color-white">
+
+<section class="artist-section" id="artist-section">
     <div class="container">
-        <div class="header-section color-white wow fadeInUp" data-wow-duration="1s" data-wow-delay=".3s">
-            <h2 class="ic-title t3 f-medium text-uppercase">
-                <?php echo esc_html($title); ?>
-            </h2>
-        </div>
-        <div class="faqs">
-            <?php foreach ($faq_list as $index => $faq) : ?>
-                <div class="faq-item wow fadeInUp" data-wow-duration="1s" data-wow-delay="<?php echo ($index + 1) * 0.2; ?>s">
-                    <h3 class="faq-title ic-title t3 f-medium d-flex align-center gap-8">
-                        <svg xmlns="http://www.w3.org/2000/svg" width="13" height="25" viewBox="0 0 13 25" fill="none">
-                            <path d="M0.5 0.22998L12.62 12.3501L0.5 24.4702V0.22998Z" fill="white" />
-                        </svg>
-                        <span class="txt"><?php echo esc_html($faq['title']); ?></span>
-                    </h3>
-                    <div class="faq-content ">
-                        <?= wp_kses_post($faq['content']); ?>
-                    </div>
+
+        <div class="artist-section__wrapper">
+
+            <div class="artist-section__left">
+
+                <div class="artist-section__image-wrap">
+
+                    <?php echo $image; ?>
+
+                    <?php if ($quote_text) : ?>
+                        <div class="artist-section__quote">
+                            <?php echo esc_html($quote_text); ?>
+                        </div>
+                    <?php endif; ?>
+
                 </div>
-            <?php endforeach; ?>
+
+            </div>
+
+            <div class="artist-section__right">
+
+                <?php if ($sub_title) : ?>
+                    <div class="artist-section__subtitle">
+                        <?php echo esc_html($sub_title); ?>
+                    </div>
+                <?php endif; ?>
+
+                <h2 class="artist-section__title">
+                    <?php echo nl2br(esc_html($section_title)); ?>
+                </h2>
+
+                <?php if ($description) : ?>
+                    <div class="artist-section__description">
+                        <?php echo esc_html($description); ?>
+                    </div>
+                <?php endif; ?>
+
+                <div class="artist-section__stats">
+
+                    <div class="artist-stat">
+
+                        <div class="artist-stat__number">
+                            <?php echo esc_html($experience_number); ?>
+                        </div>
+
+                        <div class="artist-stat__label">
+                            <?php echo esc_html($experience_label); ?>
+                        </div>
+
+                    </div>
+
+                    <div class="artist-stat artist-stat--border">
+
+                        <div class="artist-stat__number">
+                            <?php echo esc_html($project_number); ?>
+                        </div>
+
+                        <div class="artist-stat__label">
+                            <?php echo esc_html($project_label); ?>
+                        </div>
+
+                    </div>
+
+                </div>
+
+            </div>
+
         </div>
+
     </div>
 </section>

@@ -6,3 +6,13 @@ wp-config.php
 **/node_modules
 sass-cache/**
 cache/
+
+wp-admin/
+wp-includes/
+
+node_modules/
+
+wp-content/uploads/
+
+*.log
+.env

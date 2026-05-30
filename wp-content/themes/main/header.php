@@ -1,11 +1,11 @@
 <?php $_siteInfo = array(
-    'app_id' => FACEBOOK_APP_ID, // App Name: iColor Branding
+    'app_id' => FACEBOOK_APP_ID, // App Name: TU
     'type' => 'website', // Need to be changed with each type of pages
     'title' => get_bloginfo('name'), // Site Title
     'url' => home_url(), // Permalink
     'image' => SCREEN_SHOT, // Screenshot, Thumbnail
     'description' => get_bloginfo('description'), // Tagline, Excerpt
-    'author' => 'icolor.vn', // Change manually
+    'author' => 'twinger.vn', // Change manually
 );
 
 if (is_tax() || is_category() || is_tag()) {

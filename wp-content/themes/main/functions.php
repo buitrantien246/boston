@@ -1,12 +1,12 @@
 <?php
 
 /**
- * Author: KhanhNguyen <khanhnguyen.icolor@gmail.com>
- * Last Edited: June 28, 2025
- * Edited By: KhanhNguyen
+ * Author: NguyenBa <banv.drei@gmail.com>
+ * Last Edited: 01 September 2020
+ * Edited By: NguyenBa
  */
 
-define('THEME_DIR', get_template_directory());
+define('THEME_DIR', get_template_directory()); 
 define('THEME_URI', get_template_directory_uri());
 define('THEME_ASSETS', THEME_URI . '/assets');
 define('ADMIN_AJAX_URL', admin_url('admin-ajax.php'));
@@ -54,9 +54,9 @@ class MainCore
         add_theme_support('post-thumbnails');
     }
     public function enqueue()
-    {
+    {   
         //libs css
-        wp_enqueue_style('styles', THEME_URI . '/style.min.css', false,);
+        wp_enqueue_style('styles', THEME_URI . '/style.min.css', false, time());
         wp_enqueue_style('swiper', THEME_ASSETS . '/css/swiper.8.4.7.min.css');
         // wp_enqueue_style('font-awesome', 'https://cdnjs.cloudflare.com/ajax/libs/font-awesome/4.7.0/css/font-awesome.min.css');
         // wp_enqueue_style('fancybox', THEME_ASSETS . '/css/jquery.fancybox.min.css');
@@ -75,6 +75,8 @@ class MainCore
             'HOME_URL' => HOME_URL
         );
         wp_localize_script('scripts', 'obj', $wp_script_data);
+
+
     }
 }
 MainCore::instance();

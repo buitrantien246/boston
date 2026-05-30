@@ -1,0 +1,176 @@
+.about {
+  background: #002f28;
+  padding: 110px 0 120px;
+
+  overflow: hidden;
+}
+
+.about .container {
+  width: 100%;
+  max-width: 1380px;
+
+  margin: 0 auto;
+  padding: 0 32px;
+}
+
+.about-wrap {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+
+  gap: 110px;
+}
+
+/* IMAGE */
+
+.about-image {
+  position: relative;
+
+  width: 560px;
+  flex-shrink: 0;
+}
+
+.about-image img {
+  width: 100%;
+  height: 760px;
+
+  object-fit: cover;
+  display: block;
+
+  border-radius: 34px;
+}
+
+.about-exp {
+  position: absolute;
+
+  right: -55px;
+  bottom: -40px;
+
+  width: 185px;
+  height: 185px;
+
+  border-radius: 50%;
+
+  background: #dce4c8;
+
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+
+  color: #002f28;
+}
+
+.about-exp strong {
+  font-family: "Cormorant Garamond", serif;
+
+  font-size: 64px;
+  line-height: 1;
+
+  font-weight: 600;
+}
+
+.about-exp span {
+  margin-top: 8px;
+
+  font-size: 12px;
+  letter-spacing: 1.8px;
+
+  font-weight: 500;
+}
+
+/* CONTENT */
+
+.about-content {
+  flex: 1;
+
+  color: #fff;
+
+  padding-top: 10px;
+}
+
+.about-title {
+  font-family: "Cormorant Garamond", serif;
+
+  font-size: 82px;
+  line-height: 0.95;
+
+  font-weight: 600;
+
+  letter-spacing: -2.5px;
+
+  max-width: 700px;
+}
+
+.about-desc {
+  margin-top: 42px;
+
+  max-width: 670px;
+
+  font-size: 19px;
+  line-height: 1.9;
+
+  font-weight: 300;
+
+  color: rgba(255, 255, 255, 0.74);
+}
+
+/* GRID */
+
+.about-grid {
+  display: grid;
+  grid-template-columns: repeat(2, 1fr);
+
+  gap: 70px;
+
+  margin-top: 75px;
+}
+
+.about-item h3 {
+  font-family: "Cormorant Garamond", serif;
+
+  font-size: 44px;
+  line-height: 1;
+
+  font-weight: 500;
+}
+
+.about-item p {
+  margin-top: 18px;
+
+  font-size: 18px;
+  line-height: 1.85;
+
+  color: rgba(255, 255, 255, 0.68);
+}
+
+/* QUOTE */
+
+.about-quote {
+  display: flex;
+  align-items: flex-start;
+
+  gap: 22px;
+
+  margin-top: 68px;
+}
+
+.about-quote .line {
+  width: 4px;
+  height: 66px;
+
+  border-radius: 999px;
+
+  background: #dce4c8;
+
+  flex-shrink: 0;
+}
+
+.about-quote p {
+  max-width: 650px;
+
+  font-size: 19px;
+  line-height: 1.9;
+
+  color: rgba(255, 255, 255, 0.82);
+}

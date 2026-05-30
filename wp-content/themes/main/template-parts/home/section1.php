@@ -1,31 +1,88 @@
 <?php
-$h_section1 = get_field('h_section1', 'option');
-$image = isset($h_section1['image']) && !empty($h_section1['image']) ? wp_get_attachment_image($h_section1['image']['ID'], 'full') : '<img width="490" height="46" src="' . THEME_ASSETS . '/images/the-having.png" alt="">';
-$video_id = isset($h_section1['video_id']) && !empty($h_section1['video_id']) ? $h_section1['video_id'] : 'D6ZwZCRGZvM'; // Default video ID if not set
-$embed_url = "https://www.youtube.com/embed/{$video_id}?autoplay=1&mute=1&loop=1&playlist={$video_id}&controls=0&showinfo=0&rel=0&modestbranding=1";
-$content = isset($h_section1['content']) && !empty($h_section1['content']) ? $h_section1['content'] : '<h2 class="ic-title t1 f-semibold">Kinh tế & Tài Chính</h2>
-                <h2 class="ic-title t1 f-semibold">Chu kỳ kinh tế</h2>
-                <h2 class="ic-title t1 f-semibold">Master Tài chính cá nhân</h2>
-                <h2 class="ic-title t1 f-semibold">Quản lý tín dụng cá nhân <br> thông thái</h2>';
+$h_services = get_field('h_services', 'option');
+
+$section_title = !empty($h_services['section_title'])
+    ? $h_services['section_title']
+    : 'Dịch Vụ Chuyên Nghiệp';
+
+$services = !empty($h_services['services'])
+    ? $h_services['services']
+    : [];
 ?>
-<section class="h-section1 typography">
-    <div class="video-background">
-        <iframe
-            src="<?php echo esc_url($embed_url); ?>"
-            frameborder="0"
-            allow="autoplay; fullscreen"
-            allowfullscreen
-            style="position: absolute; top: 0; left: 0; width: 100%; pointer-events: none;">
-        </iframe>
-    </div>
-    <div class="mask-content color-white">
-        <div class="container">
-            <div class="logo wow fadeInUp" data-wow-duration="1s" data-wow-delay=".8s"> 
-                <?php echo $image; ?>
-            </div>
-            <div class="caption wow fadeInUp" data-wow-duration="1s" data-wow-delay="1s">
-                <?= $content; ?>
-            </div>
+
+<section class="services-section" id="services-section">
+    <div class="container">
+
+        <div class="services-section__heading">
+            <h2 class="services-section__title">
+                <?php echo esc_html($section_title); ?>
+            </h2>
+
+            <span class="services-section__divider"></span>
         </div>
+
+        <?php if (!empty($services)) : ?>
+            <div class="services-section__grid">
+
+                <?php foreach ($services as $service) :
+
+                    $icon = !empty($service['icon_'])
+                        ? wp_get_attachment_image(
+                            $service['icon_']['ID'],
+                            'full',
+                            false,
+                            ['class' => 'services-card__icon-image']
+                        )
+                        : '';
+
+                    $title = !empty($service['title'])
+                        ? $service['title']
+                        : '';
+
+                    $description = !empty($service['description'])
+                        ? $service['description']
+                        : '';
+
+                    $button_text = !empty($service['button_text'])
+                        ? $service['button_text']
+                        : 'Tìm hiểu thêm';
+
+                    $button_link = !empty($service['button_link']['url'])
+                        ? $service['button_link']['url']
+                        : '#';
+                ?>
+
+                    <article class="services-card">
+
+                        <?php if ($icon) : ?>
+                            <div class="services-card__icon">
+                                <?php echo $icon; ?>
+                            </div>
+                        <?php endif; ?>
+
+                        <?php if ($title) : ?>
+                            <h3 class="services-card__title">
+                                <?php echo esc_html($title); ?>
+                            </h3>
+                        <?php endif; ?>
+
+                        <?php if ($description) : ?>
+                            <div class="services-card__description">
+                                <?php echo wp_kses_post($description); ?>
+                            </div>
+                        <?php endif; ?>
+
+                        <a href="<?php echo esc_url($button_link); ?>" class="services-card__link">
+                            <?php echo esc_html($button_text); ?>
+                            <span>→</span>
+                        </a>
+
+                    </article>
+
+                <?php endforeach; ?>
+
+            </div>
+        <?php endif; ?>
+
     </div>
 </section>

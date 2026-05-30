@@ -1,32 +1,23 @@
 .icolor-themes {
     .ic-title {
         &.t1 {
-            font-size: 44px;
-            @include mediaMaxWidth(1440px) {
-                font-size: 40px;
-            }
+            font-size: 30px;
             @include mediaMaxWidth(768px) {
-                font-size: 32px;
+                font-size: 25px;
             }
         }
 
         &.t2 {
-            font-size: 36px;
-            @include mediaMaxWidth(1440px) {
-                font-size: 32px;
-            }
+            font-size: 25px;
             @include mediaMaxWidth(768px) {
-                font-size: 28px;
+                font-size: 20px;
             }
         }
 
         &.t3 {
-            font-size: 28px;
-            @include mediaMaxWidth(1440px) {
-                font-size: 24px;
-            }
+            font-size: 20px;
             @include mediaMaxWidth(768px) {
-                font-size: 20px;
+                font-size: 18px;
             }
         }
 
@@ -47,7 +38,7 @@
     }
 
     .f-medium {
-        font-weight: 600;
+        font-weight: 500;
     }
 
     .f-semibold {
@@ -121,10 +112,5 @@
 
     .color-primary {
         color: var(--primary-color, #000036);
-    }
-    .hover-color-yellow {
-        &:hover {
-            color: var(--yellow-color, #f7931e);
-        }
     }
 }
